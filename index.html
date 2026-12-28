@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BECKHAM AGENT</title>
+<style>body{margin:0;font-family:system-ui;background:#0b0b0f;color:#fff;text-align:center;padding:24px}h1{color:#f5c542}.orb{width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#f5c542 45%,#8a5a00);margin:30px auto;display:flex;align-items:center;justify-content:center;font-size:54px;cursor:pointer;box-shadow:0 0 50px #f5c54266}.orb.on{animation:p 1s infinite}@keyframes p{50%{transform:scale(1.08)}}button{background:#f5c542;border:0;padding:14px 22px;border-radius:14px;font-size:18px;font-weight:700;margin:6px}#log{background:#17171f;border-radius:16px;padding:16px;min-height:90px;text-align:right;line-height:1.8}.apps button{background:#222;color:#fff}</style></head><body>
+<h1>BECKHAM AGENT 🤖</h1><p>دوس على الدايرة وقول: افتح طلبات / افتح واتساب / افتح يوتيوب / افتح فيسبوك / افتح خرائط</p>
+<div class="orb" id="orb">🎤</div><div id="log">جاهز يا أحمد، دوس وقول الأمر.</div>
+<div class="apps"><button onclick="go('talabat')">طلبات</button><button onclick="go('whatsapp')">واتساب</button><button onclick="go('youtube')">يوتيوب</button><button onclick="go('facebook')">فيسبوك</button><button onclick="go('maps')">خرائط</button></div>
+<script>
+const log=document.getElementById('log'),orb=document.getElementById('orb');
+const links={talabat:'https://www.talabat.com/egypt',whatsapp:'https://wa.me/',youtube:'https://www.youtube.com',facebook:'https://www.facebook.com',maps:'https://maps.google.com'};
+function say(t){log.innerHTML=t;try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';speechSynthesis.speak(u)}catch(e){}}
+function go(k){say('أيوه سامعك، بفتح '+k+' دلوقتي');setTimeout(()=>location.href=links[k],700)}
+orb.onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){say('المتصفح ده مش بيدعم الصوت، دوس على زرار التطبيق تحت');return}let r=new SR();r.lang='ar-EG';orb.classList.add('on');say('سامعك... قول الأمر');r.onresult=e=>{let t=e.results[0][0].transcript;orb.classList.remove('on');log.innerHTML='قلت: '+t;if(t.includes('طلبات'))go('talabat');else if(t.includes('واتس'))go('whatsapp');else if(t.includes('يوتيوب'))go('youtube');else if(t.includes('فيس'))go('facebook');else if(t.includes('خرائط')||t.includes('ماب'))go('maps');else say('سمعتك بتقول: '+t+' — جرب تقول افتح طلبات')};r.onerror=()=>{orb.classList.remove('on');say('ما سمعتش كويس، جرب تاني')};r.start()};
+</script></body></html>
